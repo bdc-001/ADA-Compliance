@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AccessShield — AI-Powered ADA Compliance Scanner</title>
+    <meta name="description"
+        content="4 autonomous AI agents scan, audit, fix, and report every ADA violation on your website. Know your risk in 30 seconds.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/static/index.css">
+</head>
+
+<body>
+    <!-- Grid Overlay -->
+    <div class="grid-overlay"></div>
+
+    <!-- ═══ NAVIGATION ═══ -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="/" class="nav-logo" id="navLogo">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L3 7V12C3 17.55 6.84 22.74 12 24C17.16 22.74 21 17.55 21 12V7L12 2Z" stroke="#5B9FD8"
+                        stroke-width="2" fill="none" />
+                    <path d="M10 15.5L7.5 13L6.09 14.41L10 18.33L18 10.33L16.59 8.92L10 15.5Z" fill="#5B9FD8" />
+                </svg>
+                <span>AccessShield</span>
+            </a>
+            <div class="nav-links" id="navLinks">
+                <a href="#pricing" class="nav-link">Pricing</a>
+                <a href="#pipeline" class="nav-link">How It Works</a>
+                <button class="nav-theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                    <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z" />
+                    </svg>
+                    <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <circle cx="12" cy="12" r="5" />
+                        <line x1="12" y1="1" x2="12" y2="3" />
+                        <line x1="12" y1="21" x2="12" y2="23" />
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                        <line x1="1" y1="12" x2="3" y2="12" />
+                        <line x1="21" y1="12" x2="23" y2="12" />
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+                    </svg>
+                </button>
+                <a href="#" class="nav-link nav-signin">Sign In</a>
+            </div>
+            <button class="nav-hamburger" id="hamburgerBtn" aria-label="Open menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ═══ HERO SECTION ═══ -->
+    <section class="hero" id="hero">
+        <div class="hero-inner">
+            <!-- Alert Banner -->
+            <div class="alert-banner" id="alertBanner">
+                <svg class="alert-icon" width="16" height="16" viewBox="0 0 24 24" fill="#FF4444">
+                    <path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z" />
+                </svg>
+                <span>11,400+ ADA lawsuits filed in 2025</span>
+            </div>
+
+            <!-- Main Headline -->
+            <h1 class="hero-headline" id="heroHeadline">
+                Your site is a<br>
+                <span class="text-danger">lawsuit waiting</span><br>
+                to happen.
+            </h1>
+
+            <!-- Subheadline -->
+            <p class="hero-sub" id="heroSub">
+                4 autonomous AI agents scan, audit, fix, and report every ADA violation on your website. Know your risk
+                in 30 seconds. Fix it in 30 minutes.
+            </p>
+
+            <!-- CTA Form -->
+            <div class="cta-form" id="ctaForm">
+                <div class="cta-input-wrapper">
+                    <svg class="cta-input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#999"
+                        stroke-width="2">
+                        <path d="M12 2L3 7V12C3 17.55 6.84 22.74 12 24C17.16 22.74 21 17.55 21 12V7L12 2Z" />
+                    </svg>
+                    <input type="url" id="urlInput" class="cta-input" placeholder="Enter your website URL..."
+                        autocomplete="url">
+                </div>
+                <button id="scanBtn" class="cta-button" onclick="startScan()">
+                    Scan Now
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ SCAN PROGRESS (hidden by default) ═══ -->
+    <section class="progress-section" id="scanProgressSection" style="display:none;">
+        <div class="progress-card">
+            <div class="progress-header">
+                <div class="progress-spinner-wrap">
+                    <div class="progress-spinner"></div>
+                    <svg class="progress-shield-icon" width="28" height="28" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 2L3 7V12C3 17.55 6.84 22.74 12 24C17.16 22.74 21 17.55 21 12V7L12 2Z"
+                            stroke="#5B9FD8" stroke-width="2" fill="none" />
+                        <path d="M10 15.5L7.5 13L6.09 14.41L10 18.33L18 10.33L16.59 8.92L10 15.5Z" fill="#5B9FD8" />
+                    </svg>
+                </div>
+                <h2 class="progress-title">Scanning in Progress</h2>
+                <p class="progress-url" id="progressUrl"></p>
+            </div>
+            <div class="agent-pipeline">
+                <div class="pipeline-step active" id="pStep0">
+                    <div class="pipeline-dot dot-blue"></div>
+                    <div class="pipeline-info">
+                        <span class="pipeline-label">AGENT A</span>
+                        <span class="pipeline-name">The Scout</span>
+                        <span class="pipeline-desc">Rendering page & capturing DOM...</span>
+                    </div>
+                    <div class="pipeline-status">
+                        <div class="mini-spinner"></div>
+                    </div>
+                </div>
+                <div class="pipeline-connector"></div>
+                <div class="pipeline-step" id="pStep1">
+                    <div class="pipeline-dot dot-orange"></div>
+                    <div class="pipeline-info">
+                        <span class="pipeline-label">AGENT B</span>
+                        <span class="pipeline-name">The Auditor</span>
+                        <span class="pipeline-desc">Analyzing WCAG 2.1 AA compliance...</span>
+                    </div>
+                    <div class="pipeline-status"><span class="status-waiting">Waiting</span></div>
+                </div>
+                <div class="pipeline-connector"></div>
+                <div class="pipeline-step" id="pStep2">
+                    <div class="pipeline-dot dot-green"></div>
+                    <div class="pipeline-info">
+                        <span class="pipeline-label">AGENT C</span>
+                        <span class="pipeline-name">The Engineer</span>
+                        <span class="pipeline-desc">Generating code fixes...</span>
+                    </div>
+                    <div class="pipeline-status"><span class="status-waiting">Waiting</span></div>
+                </div>
+                <div class="pipeline-connector"></div>
+                <div class="pipeline-step" id="pStep3">
+                    <div class="pipeline-dot dot-red"></div>
+                    <div class="pipeline-info">
+                        <span class="pipeline-label">AGENT D</span>
+                        <span class="pipeline-name">The Closer</span>
+                        <span class="pipeline-desc">Building compliance report...</span>
+                    </div>
+                    <div class="pipeline-status"><span class="status-waiting">Waiting</span></div>
+                </div>
+            </div>
+            <div class="progress-bar-wrap">
+                <div class="progress-bar">
+                    <div class="progress-bar-fill" id="progressBarFill" style="width:0%"></div>
+                </div>
+                <div class="progress-meta">
+                    <span id="progressPct">0%</span>
+                    <span id="progressMsg">Initializing...</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ RESULTS (hidden by default) ═══ -->
+    <section class="results-section" id="resultsSection" style="display:none;">
+        <div class="results-inner">
+            <div class="results-header">
+                <h2 class="results-title">Compliance Report</h2>
+                <p class="results-url" id="resultUrl"></p>
+            </div>
+            <div class="score-row" id="scoreCards">
+                <div class="score-card" id="gradeCard">
+                    <span class="score-label">COMPLIANCE GRADE</span>
+                    <span class="score-value grade-value" id="gradeValue">—</span>
+                    <span class="score-sub" id="scoreSub">Score: —/100</span>
+                </div>
+                <div class="score-card">
+                    <span class="score-label">VIOLATIONS FOUND</span>
+                    <span class="score-value violations-num" id="violationsValue">0</span>
+                    <span class="score-sub" id="violationsSub">— critical, — serious</span>
+                </div>
+                <div class="score-card">
+                    <span class="score-label">LAWSUIT RISK</span>
+                    <span class="score-value risk-num" id="riskValue">0%</span>
+                    <span class="score-sub" id="riskSub">Calculating...</span>
+                </div>
+            </div>
+            <div class="result-banner" id="resultHeadline">
+                <h3 id="headlineText"></h3>
+                <p id="subheadlineText"></p>
+            </div>
+            <div class="result-block" id="scarePointsWrapper">
+                <h4 class="block-title">⚠ Key Findings</h4>
+                <ul id="scarePointsList" class="findings-list"></ul>
+            </div>
+            <div class="result-block" id="checksGrid">
+                <h4 class="block-title">Compliance Checklist</h4>
+                <div id="checksList"></div>
+            </div>
+            <div class="result-block" id="pourSection">
+                <h4 class="block-title">WCAG Pillars (POUR)</h4>
+                <div class="pour-grid" id="pourGrid"></div>
+            </div>
+            <div class="result-block" id="violationsList">
+                <h4 class="block-title">Detailed Violations</h4>
+                <div id="violationsContainer"></div>
+            </div>
+            <div class="result-actions">
+                <button class="btn-primary" onclick="viewFullReport()">View Full Report</button>
+                <button class="btn-outline" onclick="downloadFixes()">Download Fixes</button>
+                <button class="btn-ghost" onclick="startNewScan()">Scan Another Site</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ AUTONOMOUS PIPELINE SECTION ═══ -->
+    <section class="pipeline-section" id="pipeline">
+        <div class="section-inner">
+            <span class="section-label">4-AGENT ARCHITECTURE</span>
+            <h2 class="section-heading">Autonomous Compliance Pipeline</h2>
+            <p class="section-sub">Four specialized AI agents work in sequence to detect, analyze, fix, and report every
+                ADA violation on your site.</p>
+
+            <div class="agents-grid">
+                <!-- Agent A -->
+                <div class="agent-card">
+                    <div class="agent-icon agent-icon-blue">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                            <circle cx="12" cy="12" r="3" />
+                        </svg>
+                    </div>
+                    <span class="agent-label">AGENT A</span>
+                    <h3 class="agent-title">The Scout</h3>
+                    <span class="agent-subtitle agent-sub-blue">NAVIGATION & VISION</span>
+                    <p class="agent-desc">Renders pages in headless browser, handles infinite scroll, captures
+                        screenshots, and dumps the DOM for analysis.</p>
+                </div>
+                <!-- Agent B -->
+                <div class="agent-card">
+                    <div class="agent-icon agent-icon-orange">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M12 3v18M3 12l3-3 3 3M15 9l3-3 3 3M6 15l3 3 3-3M15 18l3-3" />
+                            <line x1="3" y1="21" x2="21" y2="21" />
+                        </svg>
+                    </div>
+                    <span class="agent-label">AGENT B</span>
+                    <h3 class="agent-title">The Auditor</h3>
+                    <span class="agent-subtitle agent-sub-orange">COMPLIANCE LOGIC</span>
+                    <p class="agent-desc">Runs axe-core rule engine against WCAG 2.1 AA. Filters false positives.
+                        Calculates weighted lawsuit risk score.</p>
+                </div>
+                <!-- Agent C -->
+                <div class="agent-card">
+                    <div class="agent-icon agent-icon-green">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path
+                                d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z" />
+                        </svg>
+                    </div>
+                    <span class="agent-label">AGENT C</span>
+                    <h3 class="agent-title">The Engineer</h3>
+                    <span class="agent-subtitle agent-sub-green">REMEDIATION</span>
+                    <p class="agent-desc">Uses Vision LLM to analyze screenshots and generate contextual code fixes —
+                        not just 'alt=image' but real descriptions.</p>
+                </div>
+                <!-- Agent D -->
+                <div class="agent-card">
+                    <div class="agent-icon agent-icon-red">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+                            <polyline points="17 8 12 3 7 8" />
+                            <line x1="12" y1="3" x2="12" y2="15" />
+                        </svg>
+                    </div>
+                    <span class="agent-label">AGENT D</span>
+                    <h3 class="agent-title">The Closer</h3>
+                    <span class="agent-subtitle agent-sub-red">REPORTING & PERSUASION</span>
+                    <p class="agent-desc">Synthesizes data into plain-English reports. Translates 'aria-label=null' into
+                        'Blind users can't use your form.'</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ KEY STATISTICS ═══ -->
+    <section class="stats-section">
+        <div class="section-inner">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-big">WCAG 2.1</span>
+                    <span class="stat-small">AA Standard</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-big">34</span>
+                    <span class="stat-small">Rule Checks</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-big">&lt;30s</span>
+                    <span class="stat-small">Scan Time</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-big">4</span>
+                    <span class="stat-small">AI Agents</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ PRICING ═══ -->
+    <section class="pricing-section" id="pricing">
+        <div class="section-inner">
+            <span class="section-label">PRICING</span>
+            <h2 class="section-heading">Less than a phone bill.<br>More than a lawyer.</h2>
+
+            <div class="pricing-grid">
+                <!-- The Hook -->
+                <div class="pricing-card">
+                    <span class="pricing-tier">THE HOOK</span>
+                    <span class="pricing-price">Free</span>
+                    <p class="pricing-desc">Instant homepage scan with risk score. See what plaintiffs see.</p>
+                    <ul class="pricing-features">
+                        <li><span class="feat-check">✓</span> Homepage WCAG 2.1 AA scan</li>
+                        <li><span class="feat-check">✓</span> Compliance grade (A+ to F)</li>
+                        <li><span class="feat-check">✓</span> Lawsuit risk score</li>
+                        <li><span class="feat-check">✓</span> Top 3 critical violations</li>
+                        <li><span class="feat-check">✓</span> Exportable summary</li>
+                    </ul>
+                    <button class="btn-outline pricing-btn"
+                        onclick="document.getElementById('urlInput').focus();window.scrollTo({top:0,behavior:'smooth'});">Scan
+                        Free</button>
+                </div>
+                <!-- The Consultant (featured) -->
+                <div class="pricing-card pricing-featured">
+                    <span class="pricing-tier">THE CONSULTANT</span>
+                    <span class="pricing-price">$29</span>
+                    <span class="pricing-freq">one-time</span>
+                    <p class="pricing-desc">Deep crawl with AI-powered plain-English explanations and developer export.
+                    </p>
+                    <ul class="pricing-features">
+                        <li><span class="feat-check">✓</span> Scan up to 10 pages</li>
+                        <li><span class="feat-check">✓</span> AI violation translator</li>
+                        <li><span class="feat-check">✓</span> Developer JSON/PDF export</li>
+                        <li><span class="feat-check">✓</span> CSS selector mapping</li>
+                        <li><span class="feat-check">✓</span> Remediation code snippets</li>
+                    </ul>
+                    <button class="btn-primary pricing-btn">Get Full Audit</button>
+                </div>
+                <!-- The Fixer -->
+                <div class="pricing-card">
+                    <span class="pricing-tier">THE FIXER</span>
+                    <span class="pricing-price">$49</span>
+                    <span class="pricing-freq">/month</span>
+                    <p class="pricing-desc">Paste one script tag. Auto-fix violations, inject alt text with Vision AI.
+                    </p>
+                    <ul class="pricing-features">
+                        <li><span class="feat-check">✓</span> Everything in Consultant</li>
+                        <li><span class="feat-check">✓</span> Auto-remediation widget</li>
+                        <li><span class="feat-check">✓</span> Vision AI alt-text injection</li>
+                        <li><span class="feat-check">✓</span> ARIA label auto-fix</li>
+                        <li><span class="feat-check">✓</span> Accessibility toolbar overlay</li>
+                        <li><span class="feat-check">✓</span> Continuous monitoring</li>
+                    </ul>
+                    <button class="btn-outline pricing-btn">Start Fixing</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ FOOTER ═══ -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <a href="/" class="footer-logo">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L3 7V12C3 17.55 6.84 22.74 12 24C17.16 22.74 21 17.55 21 12V7L12 2Z" stroke="#5B9FD8"
+                        stroke-width="2" fill="none" />
+                    <path d="M10 15.5L7.5 13L6.09 14.41L10 18.33L18 10.33L16.59 8.92L10 15.5Z" fill="#5B9FD8" />
+                </svg>
+                <span>AccessShield</span>
+            </a>
+            <span class="footer-copy">© 2026 AccessShield. All rights reserved.</span>
+        </div>
+    </footer>
+
+    <script src="/static/app.js"></script>
+</body>
+
+</html>
